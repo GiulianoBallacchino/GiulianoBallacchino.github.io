@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – CV & Projects</title>
+<meta name="description" content="CV, selected projects and insights on my work.">
+<style>
+  :root{
+    --bg:#fafaf7; --surface:#ffffff; --text:#1c1c1a; --muted:#6b6b66; --line:#e6e4dc;
+    --accent:#2f5d50; --accent-soft:#e3eee9; --radius:14px;
+  }
+  :root[data-theme="dark"]{
+    --bg:#141413; --surface:#1d1d1b; --text:#ecebe5; --muted:#9a998f; --line:#2c2c29;
+    --accent:#7fc4ae; --accent-soft:#1f2e29;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .nav nav{display:flex;gap:18px;flex-wrap:wrap}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px}
+  .nav a:hover{color:var(--text)}
+  button{font:inherit;cursor:pointer}
+  .icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;font-size:13px}
+  .icon-btn:hover{border-color:var(--accent)}
+  .hero{padding:72px 0 40px}
+  .hero h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+  .hero .role{font-size:20px;color:var(--accent);margin:0 0 18px}
+  .hero p.lead{max-width:640px;color:var(--muted);font-size:18px;margin:0 0 24px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid var(--accent);
+    background:var(--accent);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+  :root[data-theme="dark"] .btn{color:#10201a}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:36px 0 0}
+  .metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .metric b{display:block;font-size:30px;letter-spacing:-.02em}
+  .metric span{color:var(--muted);font-size:14px}
+  section{padding:48px 0}
+  section h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+  section .sub{color:var(--muted);margin:0 0 26px}
+  /* timeline */
+  .timeline{border-left:2px solid var(--line);margin-left:6px}
+  .job{position:relative;padding:0 0 28px 24px}
+  .job::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--bg)}
+  .job h3{margin:0;font-size:18px}
+  .job .meta{color:var(--muted);font-size:14px;margin:2px 0 8px}
+  .job ul{margin:0;padding-left:18px}
+  .job li{margin:3px 0}
+  /* projects */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 14px;font-size:14px}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  :root[data-theme="dark"] .chip.active{color:#10201a}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+    display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .card h3{margin:0;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500}
+  .card .row{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:6px}
+  .linkbtn{background:none;border:none;color:var(--accent);padding:0;font-weight:500;font-size:14px}
+  .card .row a{font-size:14px}
+  /* modal */
+  dialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);
+    max-width:680px;width:calc(100% - 32px);padding:0}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
+  .dlg{padding:26px}
+  .dlg h3{margin:0 0 4px;font-size:22px}
+  .dlg h4{margin:20px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .dlg p{margin:0}
+  .dlg .close{float:right}
+  .outcomes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .outcomes div{background:var(--accent-soft);border-radius:10px;padding:8px 12px;font-size:14px}
+  .outcomes b{display:block;font-size:20px;color:var(--accent)}
+  /* insights */
+  .insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .insight{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:var(--radius);padding:18px}
+  .insight h3{margin:0 0 6px;font-size:16px}
+  .insight p{margin:0;color:var(--muted);font-size:15px}
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .skill-group h3{font-size:15px;margin:0 0 10px;color:var(--muted);font-weight:600}
+  .bar{margin:8px 0}
+  .bar .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+  .bar .track{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--accent);border-radius:6px;width:0;transition:width .9s ease}
+  .edu{display:grid;gap:10px}
+  .edu div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px}
+  .edu b{display:block}
+  .edu span{color:var(--muted);font-size:14px}
+  footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  @media print{
+    header.nav,.filters,.cta,.icon-btn,.linkbtn{display:none!important}
+    body{background:#fff;color:#000}
+    .card,.metric,.insight,.job{break-inside:avoid}
+    section{padding:20px 0}
+    .bar .fill{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong id="navName"></strong>
+    <nav>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#insights">Insights</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="lead" id="summary"></p>
+    <div class="cta">
+      <a class="btn" href="#projects">See my projects</a>
+      <button class="btn ghost" onclick="window.print()">Download CV (PDF)</button>
+    </div>
+    <div class="metrics" id="metrics"></div>
+  </div>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <p class="sub">Where I've worked and what I delivered.</p>
+    <div class="timeline" id="jobs"></div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Real work, with the story behind it. Open a project for the challenge, approach and results.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <section id="insights">
+    <h2>Insights on my work</h2>
+    <p class="sub">What I've learned and how I approach problems.</p>
+    <div class="insights" id="insightList"></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; education</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="skills" id="skillGroups"></div>
+    <h3 style="margin:32px 0 10px;font-size:15px;color:var(--muted)">Education &amp; certifications</h3>
+    <div class="edu" id="edu"></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap" id="contactBox"></div>
+</footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK ONLY. Everything below fills itself from it.
+   All content here is placeholder text: replace it with yours.
+   ============================================================ */
+const DATA = {
+  name: "Your Name",
+  role: "Your Job Title",
+  summary: "Two or three sentences: who you are, what you're best at, and the kind of problems you like solving.",
+  metrics: [
+    { value: "6+",   label: "Years of experience" },
+    { value: "25",   label: "Projects shipped" },
+    { value: "40%",  label: "Avg. efficiency gain" },
+    { value: "3",    label: "Teams led" }
+  ],
+  experience: [
+    {
+      title: "Senior Role", company: "Company A", period: "2022 – Present", location: "City, Country",
+      bullets: [
+        "Led X, resulting in a measurable outcome (e.g. reduced load time by 45%).",
+        "Built Y for Z users, which achieved a concrete result.",
+        "Mentored N people and introduced a practice that the team still uses."
+      ]
+    },
+    {
+      title: "Mid-level Role", company: "Company B", period: "2019 – 2022", location: "City, Country",
+      bullets: [
+        "Delivered A that increased B by C%.",
+        "Collaborated with design and product to ship D."
+      ]
+    }
+  ],
+  projects: [
+    {
+      title: "Project One",
+      category: "Web App",
+      summary: "One-line description of what it is and who it's for.",
+      tags: ["React", "Node.js", "PostgreSQL"],
+      link: "https://example.com", repo: "https://github.com/yourname/project-one",
+      role: "Lead developer, from concept to launch.",
+      challenge: "What was hard or unclear about this project? What constraints did you have?",
+      approach: "What did you decide and why? Mention trade-offs and alternatives you rejected.",
+      outcomes: [ { value: "-45%", label: "Load time" }, { value: "2k", label: "Active users" } ],
+      lessons: "What would you do differently? What did this teach you?"
+    },
+    {
+      title: "Project Two",
+      category: "Data",
+      summary: "One-line description of a data or analysis project.",
+      tags: ["Python", "SQL", "Dashboards"],
+      link: "", repo: "",
+      role: "Analyst and sole contributor.",
+      challenge: "Describe the problem.",
+      approach: "Describe your method.",
+      outcomes: [ { value: "$120k", label: "Annual savings" } ],
+      lessons: "Key takeaway."
+    },
+    {
+      title: "Project Three",
+      category: "Open Source",
+      summary: "One-line description of a side or community project.",
+      tags: ["TypeScript", "CLI"],
+      link: "", repo: "https://github.com/yourname/project-three",
+      role: "Maintainer.",
+      challenge: "Describe the problem.",
+      approach: "Describe your approach.",
+      outcomes: [ { value: "500", label: "GitHub stars" } ],
+      lessons: "Key takeaway."
+    }
+  ],
+  insights: [
+    { title: "How I approach problems", text: "Start with the user's real problem, define success in numbers, then pick the simplest tool that gets there." },
+    { title: "What I'm strongest at",   text: "Turning ambiguous requests into clear plans, and shipping them in small, reviewable steps." },
+    { title: "What I'm improving",      text: "Delegating earlier and writing more down, so the team isn't waiting on me." },
+    { title: "What I look for next",    text: "Teams where I can own a product area end to end and keep learning from people better than me." }
+  ],
+  skills: [
+    { group: "Core", items: [ ["JavaScript / TypeScript", 90], ["Python", 75], ["SQL", 80] ] },
+    { group: "Tools", items: [ ["React", 88], ["Docker", 70], ["Git & CI/CD", 85] ] },
+    { group: "Professional", items: [ ["Communication", 90], ["Project leadership", 80], ["Mentoring", 75] ] }
+  ],
+  education: [
+    { title: "Degree, Field of Study", detail: "University Name · 2015 – 2019" },
+    { title: "Certification Name", detail: "Issuer · 2023" }
+  ],
+  contact: { email: "you@example.com", linkedin: "https://linkedin.com/in/yourname", github: "https://github.com/yourname", location: "City, Country" }
+};
+/* ============================ END OF EDIT BLOCK ============================ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Header + hero
+document.title = DATA.name + " – CV & Projects";
+$("#navName").textContent = DATA.name;
+$("#name").textContent = DATA.name;
+$("#role").textContent = DATA.role;
+$("#summary").textContent = DATA.summary;
+$("#metrics").innerHTML = DATA.metrics.map(m => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("");
+
+// Experience
+$("#jobs").innerHTML = DATA.experience.map(j => `
+  <div class="job">
+    <h3>${esc(j.title)} · ${esc(j.company)}</h3>
+    <div class="meta">${esc(j.period)}${j.location ? " · " + esc(j.location) : ""}</div>
+    <ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+  </div>`).join("");
+
+// Projects + filters
+const cats = ["All", ...new Set(DATA.projects.map(p => p.category))];
+let activeCat = "All";
+function renderFilters(){
+  $("#filters").innerHTML = cats.map(c => `<button class="chip ${c===activeCat?'active':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function renderProjects(){
+  const list = DATA.projects.map((p,i)=>({p,i})).filter(({p}) => activeCat==="All" || p.category===activeCat);
+  $("#projectGrid").innerHTML = list.map(({p,i}) => `
+    <article class="card">
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="row">
+        <button class="linkbtn" data-i="${i}">Read the story →</button>
+        ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Live</a>` : ""}
+        ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">Code</a>` : ""}
+      </div>
+    </article>`).join("");
+}
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  activeCat = b.dataset.c; renderFilters(); renderProjects();
+});
+$("#projectGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-i]"); if(!b) return;
+  openProject(DATA.projects[b.dataset.i]);
+});
+function openProject(p){
+  const d = $("#dlg");
+  d.innerHTML = `<div class="dlg">
+    <button class="icon-btn close" aria-label="Close">Close</button>
+    <h3>${esc(p.title)}</h3>
+    <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <h4>My role</h4><p>${esc(p.role)}</p>
+    <h4>The challenge</h4><p>${esc(p.challenge)}</p>
+    <h4>My approach</h4><p>${esc(p.approach)}</p>
+    <h4>Results</h4>
+    <div class="outcomes">${p.outcomes.map(o=>`<div><b>${esc(o.value)}</b>${esc(o.label)}</div>`).join("")}</div>
+    <h4>What I learned</h4><p>${esc(p.lessons)}</p>
+  </div>`;
+  d.showModal();
+}
+$("#dlg").addEventListener("click", e => {
+  if (e.target.closest(".close") || e.target === $("#dlg")) $("#dlg").close();
+});
+
+// Insights
+$("#insightList").innerHTML = DATA.insights.map(i => `<div class="insight"><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div>`).join("");
+
+// Skills
+$("#skillGroups").innerHTML = DATA.skills.map(g => `
+  <div class="skill-group"><h3>${esc(g.group)}</h3>
+  ${g.items.map(([n,v]) => `<div class="bar"><div class="lbl"><span>${esc(n)}</span><span>${v}%</span></div>
+    <div class="track"><div class="fill" data-w="${v}"></div></div></div>`).join("")}
+  </div>`).join("");
+$("#edu").innerHTML = DATA.education.map(e => `<div><b>${esc(e.title)}</b><span>${esc(e.detail)}</span></div>`).join("");
+
+// Contact
+const c = DATA.contact;
+$("#contactBox").innerHTML = `<strong style="color:var(--text)">Let's talk.</strong><br>
+  <a href="mailto:${esc(c.email)}">${esc(c.email)}</a> ·
+  <a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="${esc(c.github)}" target="_blank" rel="noopener">GitHub</a> · ${esc(c.location)}`;
+
+// Animate skill bars when visible
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if(en.isIntersecting){ en.target.style.width = en.target.dataset.w + "%"; io.unobserve(en.target); }
+}), {threshold:.3});
+document.querySelectorAll(".fill").forEach(f => io.observe(f));
+
+// Theme
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if(t) root.dataset.theme = t;
+  else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark"; } catch(e){}
+$("#themeBtn").addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch(e){}
+});
+
+renderFilters(); renderProjects();
+</script>
+</body>
+</html>
